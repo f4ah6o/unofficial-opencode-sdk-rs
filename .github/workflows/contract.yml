@@ -25,12 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out SDK
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Read pinned upstream SHA
         id: upstream
         run: echo "sha=$(python3 -c 'import json; print(json.load(open("spec/upstream.json"))["upstream_commit"])')" >> "$GITHUB_OUTPUT"
       - name: Check out pinned OpenCode
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: anomalyco/opencode
           ref: ${{ steps.upstream.outputs.sha }}
